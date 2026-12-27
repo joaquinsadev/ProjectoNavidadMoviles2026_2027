@@ -1,6 +1,7 @@
 import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
 import { Text, TextInput, Button, useTheme } from 'react-native-paper'
-import { Link } from 'expo-router'
+import { Link, useRouter } from 'expo-router'
+import type { Href } from 'expo-router'
 import { useState } from 'react'
 import { supabase } from '@/libs/supabase'
 
@@ -10,6 +11,7 @@ type FormularioSignin = {
 }
 
 export default function signin() {
+  const router = useRouter()
   const theme = useTheme()
   const [formulario, setFormulario] = useState<FormularioSignin>({
     email: '',
@@ -32,6 +34,8 @@ export default function signin() {
       if (errorLogin) {
         throw errorLogin
       }
+
+      router.replace('/aplicacion/cenas' as Href)
       
     } catch (error) {
       console.log(`error de login ${error}`)

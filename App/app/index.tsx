@@ -1,24 +1,44 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Image, View } from 'react-native'
 import { useRouter } from 'expo-router'
-import { Button } from 'react-native-paper'
-import { supabase } from '@/libs/supabase'
+import type { Href } from 'expo-router'
+import { useTema } from '@/libs/Tema'
+import { useAuth } from '@/providers/AuthProvider'
 
 export default function index() {
   const router = useRouter()
-  
+  const tema = useTema()
+  const { loading, sesion } = useAuth()
+  const [esperaCompleta, setEsperaCompleta] = useState(false)
+
+  useEffect(() => {
+    const tiempo = setTimeout(() => {
+      setEsperaCompleta(true)
+    }, 2000)
+    return () => clearTimeout(tiempo)
+  }, [])
+
+  useEffect(() => {
+    if (esperaCompleta && !loading) {
+      router.replace((sesion ? '/aplicacion/cenas' : '/signin') as Href)
+    }
+  }, [esperaCompleta, loading, sesion, router])
+
   return (
-    <View>
-      <View style={{marginTop:100}}></View>
-      <Button onPress={()=> router.push("/signin")}>Ir a login</Button>
-      <Button onPress={()=> router.push("/signup")} >Ir a registro</Button>
-      <Button onPress={()=>{
-        supabase.auth.signOut()
-      }}>Cerrar Session</Button>
-
-
+    <View style={[styles.contenedor, { backgroundColor: tema.colors.background }]}>
+      <Image source={require('../assets/images/Splash_Screen.jpeg')} style={styles.imagen} resizeMode="contain" />
     </View>
   )
 }
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  imagen: {
+    width: '80%',
+    height: '80%',
+  },
+})

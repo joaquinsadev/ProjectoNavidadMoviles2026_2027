@@ -15,6 +15,7 @@ export default function _layout() {
             <Stack.Screen name='index'></Stack.Screen>
             <Stack.Screen name='(auth)/signin/index'></Stack.Screen>
             <Stack.Screen name='(auth)/signup/index'></Stack.Screen>
+            <Stack.Screen name='aplicacion'></Stack.Screen>
         </Stack>
       </AuthProvider>
     </PaperProvider>
