@@ -29,10 +29,10 @@ export const temaclaro: MD3Theme = {
         onError: "#FFFFFF",
         background: nieve,
         onBackground: "#1C1C1C",
-        surface: nieve,
+        surface: "#FFFFFF",
         onSurface: "#1C1C1C",
-        surfaceVariant: verdeBosqueSuave,
-        onSurfaceVariant: "#37474F",
+        surfaceVariant: "#C8E6C9",
+        onSurfaceVariant: "#263238",
         outline: "#78909C",
     },
 }

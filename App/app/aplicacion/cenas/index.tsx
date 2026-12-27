@@ -1,11 +1,118 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { View, StyleSheet, FlatList, Pressable } from 'react-native'
+import { Text, List, FAB, useTheme } from 'react-native-paper'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
+import { useRouter } from 'expo-router'
+import type { Href } from 'expo-router'
+import { useEffect, useState } from 'react'
+import { Cena } from '@/models/Cena'
+import { listarCenas, eliminarCena } from '@/service/CenasService'
+import { useAuth } from '@/providers/AuthProvider'
 
 export default function Index() {
+  const router = useRouter()
+  const theme = useTheme()
+  const { sesion } = useAuth()
+  const [cenas, setCenas] = useState<Cena[]>([])
+
+  async function cargarCenas() {
+    if (!sesion) {
+      return
+    }
+
+    try {
+      const datos = await listarCenas(sesion.user.id)
+      setCenas(datos)
+    } catch (error) {
+      console.log(`error al listar las cenas: ${error}`)
+    }
+  }
+
+  useEffect(() => {
+    cargarCenas()
+  }, [sesion])
+
+  async function eliminarCenaDe(cena: Cena) {
+    if (!sesion) {
+      return
+    }
+
+    try {
+      await eliminarCena(cena.id, sesion.user.id)
+      setCenas((anterior) => anterior.filter((actual) => actual.id !== cena.id))
+    } catch (error) {
+      console.log(`error al eliminar la cena: ${error}`)
+    }
+  }
+
   return (
-    <View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
-      <Text>Cenas</Text>
+    <View style={styles.contenedor}>
+      <Text style={styles.titulo}>Tus cenas</Text>
+      <FlatList
+        data={cenas}
+        keyExtractor={(cena) => cena.id}
+        ListEmptyComponent={
+          <Text style={styles.vacio}>No tienes cenas programadas</Text>
+        }
+        renderItem={({ item }) => (
+          <List.Item
+            title={item.titulo}
+            description={item.fecha}
+            style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
+            right={() => (
+              <Pressable
+                onPress={() => eliminarCenaDe(item)}
+                style={({ pressed }) => [styles.botonCruz, { backgroundColor: pressed ? theme.colors.outline : theme.colors.surface }]}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                accessibilityLabel="Eliminar cena"
+                accessibilityRole="button"
+              >
+                <MaterialCommunityIcons name="close" size={22} color={theme.colors.error} />
+              </Pressable>
+            )}
+          />
+        )}
+      />
+      <FAB
+        icon="plus"
+        style={styles.botonPlus}
+        onPress={() => router.push('/aplicacion/cenas/crear' as Href)}
+      />
     </View>
   )
 }
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    paddingTop: 44,
+  },
+  titulo: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  vacio: {
+    fontSize: 15,
+    textAlign: 'center',
+    marginTop: 24,
+  },
+  item: {
+    marginHorizontal: 12,
+    marginVertical: 6,
+    borderRadius: 16,
+  },
+  botonCruz: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 8,
+  },
+  botonPlus: {
+    position: 'absolute',
+    bottom: 24,
+    right: 24,
+  },
+})
