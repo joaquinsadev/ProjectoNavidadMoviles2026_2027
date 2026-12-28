@@ -58,6 +58,7 @@ export default function Index() {
             title={item.titulo}
             description={item.fecha}
             style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
+            onPress={() => router.push(`/aplicacion/cenas/detalle?cena=${encodeURIComponent(JSON.stringify(item))}` as Href)}
             right={() => (
               <Pressable
                 onPress={() => eliminarCenaDe(item)}

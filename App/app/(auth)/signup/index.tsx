@@ -56,7 +56,7 @@ export default function signup() {
         throw errorLogin
       }
 
-      router.replace('/aplicacion/cenas' as Href)
+      router.replace('/aplicacion/home' as Href)
 
     } catch (error) {
       console.log(`ha ocurrido un error en el registro: ${error}`)

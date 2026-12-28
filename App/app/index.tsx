@@ -20,7 +20,7 @@ export default function index() {
 
   useEffect(() => {
     if (esperaCompleta && !loading) {
-      router.replace((sesion ? '/aplicacion/cenas' : '/signin') as Href)
+      router.replace((sesion ? '/aplicacion/home' : '/signin') as Href)
     }
   }, [esperaCompleta, loading, sesion, router])
 

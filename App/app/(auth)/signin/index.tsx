@@ -35,7 +35,7 @@ export default function signin() {
         throw errorLogin
       }
 
-      router.replace('/aplicacion/cenas' as Href)
+      router.replace('/aplicacion/home' as Href)
       
     } catch (error) {
       console.log(`error de login ${error}`)

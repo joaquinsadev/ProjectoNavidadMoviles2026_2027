@@ -1,0 +1,103 @@
+import { View, StyleSheet, ScrollView } from 'react-native'
+import { Text, useTheme } from 'react-native-paper'
+import { useLocalSearchParams } from 'expo-router'
+import { Cena } from '@/models/Cena'
+
+export default function detalle() {
+  const theme = useTheme()
+  const params = useLocalSearchParams()
+  const crudo = typeof params.cena === 'string' ? params.cena : undefined
+  const cena: Cena | null = crudo ? JSON.parse(crudo) : null
+
+  return (
+    <View style={[styles.fondo, { backgroundColor: theme.colors.background }]}>
+      <ScrollView contentContainerStyle={styles.contenido}>
+        {cena ? (
+          <>
+            <Text style={styles.titulo}>{cena.titulo}</Text>
+
+            <View style={[styles.ficha, { backgroundColor: theme.colors.surfaceVariant }]}>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Fecha y hora</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.fecha}</Text>
+
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Ubicación</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.ubicacion ?? 'Sin ubicación'}</Text>
+
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Creada</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.created_at}</Text>
+
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Id</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.id}</Text>
+
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Host</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.host_id}</Text>
+            </View>
+
+            <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
+              <Text style={styles.apartadoTitulo}>Invitados</Text>
+              <Text style={[styles.apartadoVacio, { color: theme.colors.onSurfaceVariant }]}>
+                Todavía no hay invitados.
+              </Text>
+            </View>
+
+            <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
+              <Text style={styles.apartadoTitulo}>Platos</Text>
+              <Text style={[styles.apartadoVacio, { color: theme.colors.onSurfaceVariant }]}>
+                Todavía no hay platos.
+              </Text>
+            </View>
+          </>
+        ) : (
+          <Text style={styles.vacio}>No se pudo cargar la cena</Text>
+        )}
+      </ScrollView>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  fondo: {
+    flex: 1,
+  },
+  contenido: {
+    flexGrow: 1,
+    padding: 24,
+    gap: 16,
+  },
+  titulo: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  ficha: {
+    width: '100%',
+    borderRadius: 16,
+    padding: 16,
+    gap: 10,
+  },
+  etiqueta: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  valor: {
+    fontSize: 16,
+  },
+  apartado: {
+    width: '100%',
+    borderRadius: 16,
+    padding: 16,
+    gap: 6,
+  },
+  apartadoTitulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  apartadoVacio: {
+    fontSize: 14,
+  },
+  vacio: {
+    fontSize: 15,
+    textAlign: 'center',
+    marginTop: 24,
+  },
+})
