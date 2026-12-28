@@ -57,11 +57,10 @@ export async function eliminarCena(id: string, usuarioId: string): Promise<Cena>
   return data
 }
 
-export async function listarCenas(usuarioId: string): Promise<Cena[]> {
+export async function listarCenas(): Promise<Cena[]> {
   const { data, error } = await supabase
     .from('cenas')
     .select('*')
-    .eq('host_id', usuarioId)
     .order('fecha', { ascending: true })
 
   if (error) {

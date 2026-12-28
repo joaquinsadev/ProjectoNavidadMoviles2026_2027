@@ -1,4 +1,4 @@
-import { View, StyleSheet, FlatList, Pressable } from 'react-native'
+import { View, StyleSheet, FlatList, Pressable, useColorScheme } from 'react-native'
 import { Text, List, FAB, useTheme } from 'react-native-paper'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
@@ -11,8 +11,10 @@ import { useAuth } from '@/providers/AuthProvider'
 export default function Index() {
   const router = useRouter()
   const theme = useTheme()
+  const scheme = useColorScheme()
   const { sesion } = useAuth()
   const [cenas, setCenas] = useState<Cena[]>([])
+  const azulInvitado = scheme === 'dark' ? '#1976D2' : '#B3E5FC'
 
   async function cargarCenas() {
     if (!sesion) {
@@ -20,7 +22,7 @@ export default function Index() {
     }
 
     try {
-      const datos = await listarCenas(sesion.user.id)
+      const datos = await listarCenas()
       setCenas(datos)
     } catch (error) {
       console.log(`error al listar las cenas: ${error}`)
@@ -57,7 +59,7 @@ export default function Index() {
           <List.Item
             title={item.titulo}
             description={item.fecha}
-            style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
+            style={[styles.item, { backgroundColor: item.host_id === sesion?.user?.id ? theme.colors.surfaceVariant : azulInvitado }]}
             onPress={() => router.push(`/aplicacion/cenas/detalle?cena=${encodeURIComponent(JSON.stringify(item))}` as Href)}
             right={() => (
               <Pressable

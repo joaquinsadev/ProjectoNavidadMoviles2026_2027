@@ -2,6 +2,7 @@ import { View, StyleSheet, ScrollView } from 'react-native'
 import { Text, useTheme } from 'react-native-paper'
 import { useLocalSearchParams } from 'expo-router'
 import { Cena } from '@/models/Cena'
+import Invitados from './invitados'
 
 export default function detalle() {
   const theme = useTheme()
@@ -35,9 +36,7 @@ export default function detalle() {
 
             <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
               <Text style={styles.apartadoTitulo}>Invitados</Text>
-              <Text style={[styles.apartadoVacio, { color: theme.colors.onSurfaceVariant }]}>
-                Todavía no hay invitados.
-              </Text>
+              <Invitados cenaId={cena.id} hostId={cena.host_id} />
             </View>
 
             <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
