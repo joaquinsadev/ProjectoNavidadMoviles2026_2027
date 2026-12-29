@@ -1,12 +1,41 @@
 import { View, StyleSheet } from 'react-native'
 import { Button, Text, useTheme } from 'react-native-paper'
-import { useRouter } from 'expo-router'
+import { useRouter, useFocusEffect } from 'expo-router'
 import type { Href } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { supabase } from '@/libs/supabase'
+import { Cena } from '@/models/Cena'
+import { contarCenasDisponibles, contarPlatosPorRepartir, obtenerCenaProxima } from '@/service/ResumenService'
 
 export default function Home() {
   const theme = useTheme()
   const router = useRouter()
+  const [cargado, setCargado] = useState(false)
+  const [cantidadCenas, setCantidadCenas] = useState(0)
+  const [platosRepartir, setPlatosRepartir] = useState(0)
+  const [proximaCena, setProximaCena] = useState<Cena | null>(null)
+
+  async function cargarResumen() {
+    try {
+      const [cenas, platos, proxima] = await Promise.all([
+        contarCenasDisponibles(),
+        contarPlatosPorRepartir(),
+        obtenerCenaProxima(),
+      ])
+      setCantidadCenas(cenas)
+      setPlatosRepartir(platos)
+      setProximaCena(proxima)
+      setCargado(true)
+    } catch (error) {
+      console.log(`error al cargar el resumen: ${error}`)
+    }
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      cargarResumen()
+    }, [])
+  )
 
   async function cerrarSesion() {
     const { error } = await supabase.auth.signOut()
@@ -27,18 +56,23 @@ export default function Home() {
           <View style={styles.grid}>
             <View style={styles.fila}>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.textoCarta, { color: theme.colors.onSurface }]}>Tarjeta 1</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Cenas disponibles</Text>
+                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? cantidadCenas : '…'}</Text>
               </View>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.textoCarta, { color: theme.colors.onSurface }]}>Tarjeta 2</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Platos a repartir</Text>
+                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? platosRepartir : '…'}</Text>
               </View>
             </View>
             <View style={styles.fila}>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.textoCarta, { color: theme.colors.onSurface }]}>Tarjeta 3</Text>
-              </View>
-              <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.textoCarta, { color: theme.colors.onSurface }]}>Tarjeta 4</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Próxima cena</Text>
+                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>
+                  {cargado ? (proximaCena?.titulo ?? 'Sin cenas próximas') : '…'}
+                </Text>
+                {cargado && proximaCena ? (
+                  <Text style={[styles.cartaDetalle, { color: theme.colors.onSurfaceVariant }]}>{proximaCena.fecha}</Text>
+                ) : null}
               </View>
             </View>
           </View>
@@ -99,12 +133,22 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: 12,
     padding: 12,
-    minHeight: 90,
+    minHeight: 96,
     justifyContent: 'center',
+    gap: 4,
   },
-  textoCarta: {
-    fontSize: 15,
+  cartaEtiqueta: {
+    fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
+  },
+  cartaValor: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  cartaDetalle: {
+    fontSize: 12,
     textAlign: 'center',
   },
   botonLogout: {

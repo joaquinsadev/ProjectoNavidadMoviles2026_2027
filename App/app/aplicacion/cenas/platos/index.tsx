@@ -1,0 +1,94 @@
+import { View, StyleSheet, FlatList } from 'react-native'
+import { Text, List, FAB, useTheme } from 'react-native-paper'
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router'
+import type { Href } from 'expo-router'
+import { useCallback, useState } from 'react'
+import { Plato } from '@/models/Plato'
+import { listarPlatos } from '@/service/PlatosService'
+import { useAuth } from '@/providers/AuthProvider'
+
+export default function platos() {
+  const router = useRouter()
+  const theme = useTheme()
+  const { sesion } = useAuth()
+  const params = useLocalSearchParams()
+  const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
+  const hostId = typeof params.hostId === 'string' ? params.hostId : undefined
+  const [platos, setPlatos] = useState<Plato[]>([])
+
+  async function cargarPlatos() {
+    if (!cenaId) {
+      return
+    }
+
+    try {
+      const datos = await listarPlatos(cenaId)
+      setPlatos(datos)
+    } catch (error) {
+      console.log(`error al listar los platos: ${error}`)
+    }
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      cargarPlatos()
+    }, [cenaId])
+  )
+
+  const esAnfitrion = !!sesion && sesion.user.id === hostId
+
+  return (
+    <View style={styles.contenedor}>
+      <Text style={styles.titulo}>Platos</Text>
+      <FlatList
+        data={platos}
+        keyExtractor={(plato) => plato.id}
+        ListEmptyComponent={
+          <Text style={styles.vacio}>Todavía no hay platos</Text>
+        }
+        renderItem={({ item }) => (
+          <List.Item
+            title={item.nombre}
+            description={`${item.tipo} · cantidad ${item.cantidad}`}
+            style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
+          />
+        )}
+      />
+      {esAnfitrion ? (
+        <FAB
+          icon="plus"
+          style={styles.botonPlus}
+          onPress={() => router.push(`/aplicacion/cenas/platos/crear?cenaId=${encodeURIComponent(cenaId ?? '')}` as Href)}
+        />
+      ) : null}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    paddingTop: 44,
+  },
+  titulo: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  vacio: {
+    fontSize: 15,
+    textAlign: 'center',
+    marginTop: 24,
+  },
+  item: {
+    marginHorizontal: 12,
+    marginVertical: 6,
+    borderRadius: 16,
+  },
+  botonPlus: {
+    position: 'absolute',
+    bottom: 24,
+    right: 24,
+  },
+})

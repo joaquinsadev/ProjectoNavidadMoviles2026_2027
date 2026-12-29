@@ -7,6 +7,7 @@ export default function _layout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="crear/index" />
       <Stack.Screen name="detalle/index" />
+      <Stack.Screen name="platos" />
     </Stack>
   )
 }

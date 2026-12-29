@@ -1,12 +1,14 @@
 import { View, StyleSheet, ScrollView } from 'react-native'
-import { Text, useTheme } from 'react-native-paper'
-import { useLocalSearchParams } from 'expo-router'
+import { Text, Button, useTheme } from 'react-native-paper'
+import { useRouter, useLocalSearchParams } from 'expo-router'
+import type { Href } from 'expo-router'
 import { Cena } from '@/models/Cena'
 import Invitados from './invitados'
 
 export default function detalle() {
   const theme = useTheme()
   const params = useLocalSearchParams()
+  const router = useRouter()
   const crudo = typeof params.cena === 'string' ? params.cena : undefined
   const cena: Cena | null = crudo ? JSON.parse(crudo) : null
 
@@ -41,9 +43,17 @@ export default function detalle() {
 
             <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
               <Text style={styles.apartadoTitulo}>Platos</Text>
-              <Text style={[styles.apartadoVacio, { color: theme.colors.onSurfaceVariant }]}>
-                Todavía no hay platos.
-              </Text>
+              <Button
+                mode="outlined"
+                onPress={() => {
+                  if (!cena) {
+                    return
+                  }
+                  router.push(`/aplicacion/cenas/platos?cenaId=${encodeURIComponent(cena.id)}&hostId=${encodeURIComponent(cena.host_id)}` as Href)
+                }}
+              >
+                Ver platos
+              </Button>
             </View>
           </>
         ) : (

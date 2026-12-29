@@ -1,0 +1,167 @@
+import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
+import { Text, TextInput, Button, useTheme } from 'react-native-paper'
+import { useRouter, useLocalSearchParams } from 'expo-router'
+import { useState } from 'react'
+import { crearPlato } from '@/service/PlatosService'
+import { TipoPlato } from '@/models/Plato'
+
+type FormularioPlato = {
+  nombre: string
+  tipo: TipoPlato
+  cantidad: string
+}
+
+export default function crear() {
+  const router = useRouter()
+  const theme = useTheme()
+  const params = useLocalSearchParams()
+  const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
+  const [formulario, setFormulario] = useState<FormularioPlato>({
+    nombre: '',
+    tipo: 'entrante',
+    cantidad: '',
+  })
+
+  function handlechange(campo: 'nombre' | 'cantidad', valor: string) {
+    setFormulario((anterior) => ({ ...anterior, [campo]: valor }))
+  }
+
+  function elegirTipo(tipo: TipoPlato) {
+    setFormulario((anterior) => ({ ...anterior, tipo }))
+  }
+
+  async function mandarformulario() {
+    if (!cenaId) {
+      return
+    }
+
+    try {
+      await crearPlato(
+        cenaId,
+        formulario.nombre.trim(),
+        formulario.tipo,
+        formulario.cantidad.trim() === '' ? 1 : Number(formulario.cantidad.trim())
+      )
+
+      router.back()
+    } catch (error) {
+      console.log(`error al crear el plato: ${error}`)
+    }
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={[styles.fondo, { backgroundColor: theme.colors.background }]}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView contentContainerStyle={styles.contenido}>
+        <Text style={styles.titulo}>Crear Plato</Text>
+        <Text style={styles.subtitulo}>
+          Añade un plato al menú
+          {'\n'}de la cena.
+        </Text>
+
+        <TextInput
+          label="Nombre del plato"
+          placeholder="Ensalada"
+          mode="outlined"
+          style={styles.campo}
+          value={formulario.nombre}
+          onChangeText={(valor) => handlechange('nombre', valor)}
+        />
+
+        <Text style={styles.etiquetaTipos}>Tipo de plato</Text>
+        <View style={styles.filaTipos}>
+          <Button
+            mode={formulario.tipo === 'entrante' ? 'contained' : 'outlined'}
+            onPress={() => elegirTipo('entrante')}
+            style={styles.botonTipo}
+          >
+            Entrante
+          </Button>
+          <Button
+            mode={formulario.tipo === 'principal' ? 'contained' : 'outlined'}
+            onPress={() => elegirTipo('principal')}
+            style={styles.botonTipo}
+          >
+            Principal
+          </Button>
+          <Button
+            mode={formulario.tipo === 'postre' ? 'contained' : 'outlined'}
+            onPress={() => elegirTipo('postre')}
+            style={styles.botonTipo}
+          >
+            Postre
+          </Button>
+        </View>
+
+        <TextInput
+          label="Cantidad"
+          placeholder="1"
+          mode="outlined"
+          keyboardType="numeric"
+          style={styles.campo}
+          value={formulario.cantidad}
+          onChangeText={(valor) => handlechange('cantidad', valor)}
+        />
+
+        <Button
+          mode="contained"
+          onPress={mandarformulario}
+          style={styles.boton}
+          contentStyle={styles.botonContenido}
+        >
+          Crear Plato
+        </Button>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  )
+}
+
+const styles = StyleSheet.create({
+  fondo: {
+    flex: 1,
+  },
+  contenido: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+    gap: 16,
+  },
+  titulo: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  subtitulo: {
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  campo: {
+    width: '100%',
+    borderRadius: 28,
+  },
+  etiquetaTipos: {
+    fontSize: 12,
+    fontWeight: '600',
+    alignSelf: 'flex-start',
+    width: '100%',
+  },
+  filaTipos: {
+    flexDirection: 'row',
+    width: '100%',
+    gap: 8,
+  },
+  botonTipo: {
+    flex: 1,
+  },
+  boton: {
+    width: '100%',
+    borderRadius: 16,
+  },
+  botonContenido: {
+    paddingVertical: 12,
+  },
+})
