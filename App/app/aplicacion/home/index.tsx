@@ -6,6 +6,8 @@ import { useCallback, useState } from 'react'
 import { supabase } from '@/libs/supabase'
 import { Cena } from '@/models/Cena'
 import { contarCenasDisponibles, contarPlatosPorRepartir, obtenerCenaProxima } from '@/service/ResumenService'
+import { formatearFecha } from '@/libs/Fechas'
+import ListaNoticias from '@/components/ListaNoticias'
 
 export default function Home() {
   const theme = useTheme()
@@ -36,6 +38,8 @@ export default function Home() {
       cargarResumen()
     }, [])
   )
+
+  const pasadasDeProxima = proximaCena !== null && new Date(proximaCena.fecha).getTime() < Date.now()
 
   async function cerrarSesion() {
     const { error } = await supabase.auth.signOut()
@@ -71,7 +75,7 @@ export default function Home() {
                   {cargado ? (proximaCena?.titulo ?? 'Sin cenas próximas') : '…'}
                 </Text>
                 {cargado && proximaCena ? (
-                  <Text style={[styles.cartaDetalle, { color: theme.colors.onSurfaceVariant }]}>{proximaCena.fecha}</Text>
+                  <Text style={[styles.cartaDetalle, { color: pasadasDeProxima ? theme.colors.error : theme.colors.primary }]}>{formatearFecha(proximaCena.fecha)}</Text>
                 ) : null}
               </View>
             </View>
@@ -80,9 +84,7 @@ export default function Home() {
 
         <View style={[styles.seccion, { backgroundColor: theme.colors.secondaryContainer }]}>
           <Text style={[styles.tituloSeccion, { color: theme.colors.onSecondaryContainer }]}>Noticias</Text>
-          <Text style={[styles.textoSeccion, { color: theme.colors.onSecondaryContainer }]}>
-            Todavía no hay noticias.
-          </Text>
+          <ListaNoticias />
         </View>
 
         <View style={[styles.seccion, { backgroundColor: theme.colors.tertiaryContainer }]}>

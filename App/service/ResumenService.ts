@@ -8,20 +8,16 @@ export async function contarCenasDisponibles(): Promise<number> {
 }
 
 export async function obtenerCenaProxima(): Promise<Cena | null> {
-  const { data, error } = await supabase
-    .from('cenas')
-    .select('*')
-    .gte('fecha', new Date().toISOString())
-    .order('fecha', { ascending: true })
-    .limit(1)
-    .maybeSingle()
+  const cenas = await listarCenas()
+  const ahora = Date.now()
 
-  if (error) {
-    console.log(error)
-    throw error
+  const proximaFutura = cenas.find((cena) => new Date(cena.fecha).getTime() >= ahora)
+  if (proximaFutura) {
+    return proximaFutura
   }
 
-  return data
+  const pasadas = cenas.filter((cena) => new Date(cena.fecha).getTime() < ahora)
+  return pasadas.length > 0 ? pasadas[pasadas.length - 1] : null
 }
 
 export async function contarPlatosPorRepartir(): Promise<number> {

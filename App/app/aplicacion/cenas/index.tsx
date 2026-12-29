@@ -6,6 +6,7 @@ import type { Href } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Cena } from '@/models/Cena'
 import { listarCenas, eliminarCena } from '@/service/CenasService'
+import { formatearFecha } from '@/libs/Fechas'
 import { useAuth } from '@/providers/AuthProvider'
 
 export default function Index() {
@@ -58,7 +59,7 @@ export default function Index() {
         renderItem={({ item }) => (
           <List.Item
             title={item.titulo}
-            description={item.fecha}
+            description={formatearFecha(item.fecha)}
             style={[styles.item, { backgroundColor: item.host_id === sesion?.user?.id ? theme.colors.surfaceVariant : azulInvitado }]}
             onPress={() => router.push(`/aplicacion/cenas/detalle?cena=${encodeURIComponent(JSON.stringify(item))}` as Href)}
             right={() => (

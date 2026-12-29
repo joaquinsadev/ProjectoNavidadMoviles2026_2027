@@ -3,6 +3,7 @@ import { Text, Button, useTheme } from 'react-native-paper'
 import { useRouter, useLocalSearchParams } from 'expo-router'
 import type { Href } from 'expo-router'
 import { Cena } from '@/models/Cena'
+import { formatearFecha } from '@/libs/Fechas'
 import Invitados from './invitados'
 
 export default function detalle() {
@@ -21,13 +22,13 @@ export default function detalle() {
 
             <View style={[styles.ficha, { backgroundColor: theme.colors.surfaceVariant }]}>
               <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Fecha y hora</Text>
-              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.fecha}</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{formatearFecha(cena.fecha)}</Text>
 
               <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Ubicación</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.ubicacion ?? 'Sin ubicación'}</Text>
 
               <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Creada</Text>
-              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.created_at}</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{formatearFecha(cena.created_at)}</Text>
 
               <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Id</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.id}</Text>
