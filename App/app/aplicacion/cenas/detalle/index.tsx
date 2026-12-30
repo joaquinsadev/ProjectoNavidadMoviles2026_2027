@@ -17,7 +17,7 @@ export default function detalle() {
 
   return (
     <View style={[styles.fondo, { backgroundColor: theme.colors.background }]}>
-      <ScrollView contentContainerStyle={styles.contenido}>
+      
         {cena ? (
           <>
             <Text style={styles.titulo}>{cena.titulo}</Text>
@@ -62,7 +62,7 @@ export default function detalle() {
         ) : (
           <Text style={styles.vacio}>{t("detalleCena.vacio")}</Text>
         )}
-      </ScrollView>
+      
     </View>
   )
 }

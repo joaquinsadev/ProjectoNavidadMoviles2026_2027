@@ -1,9 +1,9 @@
-import { View, StyleSheet, FlatList, Pressable, useColorScheme } from 'react-native'
+import { View, StyleSheet, FlatList, Pressable, useColorScheme, RefreshControl } from 'react-native'
 import { Text, List, FAB, useTheme } from 'react-native-paper'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import type { Href } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Cena } from '@/models/Cena'
 import { listarCenas, eliminarCena } from '@/service/CenasService'
 import { formatearFecha } from '@/libs/Fechas'
@@ -18,6 +18,8 @@ export default function Index() {
   const [t] = useTranslation("global")
   const [cenas, setCenas] = useState<Cena[]>([])
   const azulInvitado = scheme === 'dark' ? '#1976D2' : '#B3E5FC'
+  const [refresco,setRefresco] = useState(false)
+
 
   async function cargarCenas() {
     if (!sesion) {
@@ -31,6 +33,15 @@ export default function Index() {
       console.log(`error al listar las cenas: ${error}`)
     }
   }
+
+  const onRefresh = useCallback(async () => {
+    setRefresco(true);
+    try {
+      cargarCenas()
+    } finally {
+      setRefresco(false);
+    }
+  }, []);
 
   useEffect(() => {
     cargarCenas()
@@ -77,6 +88,12 @@ export default function Index() {
             )}
           />
         )}
+        refreshControl={<RefreshControl 
+        refreshing={refresco}
+        onRefresh={onRefresh}
+        colors={['#6200ee']}
+        tintColor="#6200ee"
+        ></RefreshControl>}
       />
       <FAB
         icon="plus"

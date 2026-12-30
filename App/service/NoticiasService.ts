@@ -17,9 +17,8 @@ export async function noticiasCenasProximas(): Promise<Noticia[]> {
     const prioridad = esManana ? 'alta' : dias <= 7 ? 'media' : 'baja'
     noticias.push({
       id: `${cena.id}-proxima`,
-      descripcion: esManana
-        ? `La cena "${cena.titulo}" es mañana`
-        : `La cena "${cena.titulo}" es en ${dias} días`,
+      clave: esManana ? "noticias.cenaProximaManana" : "noticias.cenaProximaEn",
+      params: esManana ? { titulo: cena.titulo } : { titulo: cena.titulo, dias },
       prioridad,
     })
   }
@@ -36,7 +35,8 @@ export async function noticiasCenasSinInvitados(): Promise<Noticia[]> {
     if (invitados.length === 0) {
       noticias.push({
         id: `${cena.id}-sin-invitados`,
-        descripcion: `La cena "${cena.titulo}" todavía no tiene invitados`,
+        clave: "noticias.cenaSinInvitados",
+        params: { titulo: cena.titulo },
         prioridad: 'alta',
       })
     }
@@ -54,7 +54,8 @@ export async function noticiasCenasSinPlatos(): Promise<Noticia[]> {
     if (platos.length === 0) {
       noticias.push({
         id: `${cena.id}-sin-platos`,
-        descripcion: `La cena "${cena.titulo}" todavía no tiene platos`,
+        clave: "noticias.cenaSinPlatos",
+        params: { titulo: cena.titulo },
         prioridad: 'media',
       })
     }

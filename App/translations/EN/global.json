@@ -93,6 +93,10 @@
     "vacio": "No news yet.",
     "prioridadAlta": "High",
     "prioridadMedia": "Medium",
-    "prioridadBaja": "Low"
+    "prioridadBaja": "Low",
+    "cenaProximaManana": "The dinner {{titulo}} is tomorrow",
+    "cenaProximaEn": "The dinner {{titulo}} is in {{dias}} days",
+    "cenaSinInvitados": "The dinner {{titulo}} doesn't have guests yet",
+    "cenaSinPlatos": "The dinner {{titulo}} doesn't have dishes yet"
   }
 }

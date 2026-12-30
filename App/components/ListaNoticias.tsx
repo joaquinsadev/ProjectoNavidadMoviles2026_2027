@@ -57,7 +57,7 @@ export default function ListaNoticias() {
           <Text style={[styles.prioridad, { color: colorPrioridad[noticia.prioridad] }]}>
             {t(CLAVE_PRIORIDAD[noticia.prioridad])}
           </Text>
-          <Text style={[styles.descripcion, { color: theme.colors.onSurface }]}>{noticia.descripcion}</Text>
+          <Text style={[styles.descripcion, { color: theme.colors.onSurface }]}>{t(noticia.clave, noticia.params)}</Text>
         </View>
       ))}
     </View>

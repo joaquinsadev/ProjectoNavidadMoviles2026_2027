@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { View, StyleSheet } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { View, StyleSheet, FlatList, RefreshControl } from 'react-native'
 import { Text, Button, Modal, Portal, useTheme } from 'react-native-paper'
 import { useAuth } from '@/providers/AuthProvider'
 import { Invitado } from '@/models/Invitado'
@@ -18,6 +18,7 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
   const [anfitrion, setAnfitrion] = useState<Usuario | null>(null)
   const [usuarios, setUsuarios] = useState<Usuario[]>([])
   const [modalVisible, setModalVisible] = useState(false)
+  const [refresco,setRefresco] = useState(false)
 
   async function cargar() {
     try {
@@ -37,6 +38,15 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
   useEffect(() => {
     cargar()
   }, [cenaId])
+
+  const onRefresh = useCallback(async () => {
+    setRefresco(true);
+    try {
+      cargar()
+    } finally {
+      setRefresco(false);
+    }
+  }, []);
 
   const candidatos = usuarios.filter(
     (usuario) => usuario.id !== hostId && !invitados.some((invitado) => invitado.usuario_id === usuario.id),
@@ -71,15 +81,25 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
         <Text style={[styles.nombre, { color: theme.colors.tertiary }]}>{anfitrion?.nombre ?? t("invitados.anfitrion")}</Text>
       </View>
 
-      {invitados.map((invitado) => (
-        <View key={invitado.id} style={[styles.fila, { backgroundColor: theme.colors.surface }]}>
-          <Text style={[styles.nombre, { color: theme.colors.onSurface }]}>{nombreDe(invitado.usuario_id)}</Text>
-        </View>
-      ))}
-
-      {invitados.length === 0 ? (
-        <Text style={[styles.vacio, { color: theme.colors.onSurfaceVariant }]}>{t("invitados.vacio")}</Text>
-      ) : null}
+      <FlatList
+        data={invitados}
+        keyExtractor={(invitado) => invitado.id}
+        ListEmptyComponent={
+          <Text style={[styles.vacio, { color: theme.colors.onSurfaceVariant }]}>{t("invitados.vacio")}</Text>
+        }
+        renderItem={({ item }) => (
+          <View style={[styles.fila, { backgroundColor: theme.colors.surface }]}>
+            <Text style={[styles.nombre, { color: theme.colors.onSurface }]}>{nombreDe(item.usuario_id)}</Text>
+          </View>
+        )}
+        contentContainerStyle={styles.lista}
+        refreshControl={<RefreshControl 
+        refreshing={refresco}
+        onRefresh={onRefresh}
+        colors={['#6200ee']}
+        tintColor="#6200ee"
+        ></RefreshControl>}
+      />
 
       {esAnfitrion ? (
         <Button mode="outlined" onPress={abrirModal} style={styles.botonAnadir}>

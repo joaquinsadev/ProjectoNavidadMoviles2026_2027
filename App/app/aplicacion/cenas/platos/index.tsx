@@ -1,4 +1,4 @@
-import { View, StyleSheet, FlatList } from 'react-native'
+import { View, StyleSheet, FlatList, RefreshControl } from 'react-native'
 import { Text, List, FAB, useTheme } from 'react-native-paper'
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router'
 import type { Href } from 'expo-router'
@@ -17,6 +17,7 @@ export default function platos() {
   const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
   const hostId = typeof params.hostId === 'string' ? params.hostId : undefined
   const [platos, setPlatos] = useState<Plato[]>([])
+  const [refresco,setRefresco] = useState(false)
 
   async function cargarPlatos() {
     if (!cenaId) {
@@ -41,6 +42,15 @@ export default function platos() {
     }, [cenaId])
   )
 
+  const onRefresh = useCallback(async () => {
+    setRefresco(true);
+    try {
+      cargarPlatos()
+    } finally {
+      setRefresco(false);
+    }
+  }, []);
+
   const esAnfitrion = !!sesion && sesion.user.id === hostId
 
   return (
@@ -59,6 +69,12 @@ export default function platos() {
             style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
           />
         )}
+        refreshControl={<RefreshControl 
+        refreshing={refresco}
+        onRefresh={onRefresh}
+        colors={['#6200ee']}
+        tintColor="#6200ee"
+        ></RefreshControl>}
       />
       {esAnfitrion ? (
         <FAB
