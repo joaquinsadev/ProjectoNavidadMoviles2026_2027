@@ -8,12 +8,14 @@ import { Cena } from '@/models/Cena'
 import { listarCenas, eliminarCena } from '@/service/CenasService'
 import { formatearFecha } from '@/libs/Fechas'
 import { useAuth } from '@/providers/AuthProvider'
+import { useTranslation } from 'react-i18next'
 
 export default function Index() {
   const router = useRouter()
   const theme = useTheme()
   const scheme = useColorScheme()
   const { sesion } = useAuth()
+  const [t] = useTranslation("global")
   const [cenas, setCenas] = useState<Cena[]>([])
   const azulInvitado = scheme === 'dark' ? '#1976D2' : '#B3E5FC'
 
@@ -49,12 +51,12 @@ export default function Index() {
 
   return (
     <View style={styles.contenedor}>
-      <Text style={styles.titulo}>Tus cenas</Text>
+      <Text style={styles.titulo}>{t("cenas.titulo")}</Text>
       <FlatList
         data={cenas}
         keyExtractor={(cena) => cena.id}
         ListEmptyComponent={
-          <Text style={styles.vacio}>No tienes cenas programadas</Text>
+          <Text style={styles.vacio}>{t("cenas.vacio")}</Text>
         }
         renderItem={({ item }) => (
           <List.Item
@@ -67,7 +69,7 @@ export default function Index() {
                 onPress={() => eliminarCenaDe(item)}
                 style={({ pressed }) => [styles.botonCruz, { backgroundColor: pressed ? theme.colors.outline : theme.colors.surface }]}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityLabel="Eliminar cena"
+                accessibilityLabel={t("cenas.eliminarCena")}
                 accessibilityRole="button"
               >
                 <MaterialCommunityIcons name="close" size={22} color={theme.colors.error} />

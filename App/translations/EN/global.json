@@ -1,0 +1,98 @@
+{
+  "comun": {
+    "inicio": "Home",
+    "tabInicio": "Home",
+    "tabCenas": "Dinners",
+    "resumen": "Summary",
+    "cenasDisponibles": "Available dinners",
+    "platosARepartir": "Dishes to share",
+    "proximaCena": "Next dinner",
+    "sinCenasProximas": "No upcoming dinners",
+    "noticias": "News",
+    "sesion": "Session",
+    "cerrarSesion": "Log out",
+    "cargando": "…",
+    "etiquetaCorreo": "Email",
+    "placeholderCorreo": "example@gmail.com",
+    "etiquetaContrasena": "Password",
+    "placeholderContrasena": "••••••••"
+  },
+  "signin": {
+    "titulo": "Sign In",
+    "bienvenida": "Welcome back, glad to see you here.\nFill in your details to continue.",
+    "entrar": "Enter",
+    "sinCuenta": "Don't have an account?",
+    "registrate": "Sign up"
+  },
+  "signup": {
+    "titulo": "Create Account",
+    "bienvenida": "Get ready for these holidays, it will be fun!\nFill in your details to register.",
+    "etiquetaNombre": "Name",
+    "placeholderNombre": "Your name",
+    "etiquetaConfirmacion": "Confirm password",
+    "registrarme": "Sign up",
+    "tienesCuenta": "Already have an account?",
+    "iniciaSesion": "Sign In"
+  },
+  "cenas": {
+    "titulo": "Your dinners",
+    "vacio": "No dinners scheduled",
+    "eliminarCena": "Delete dinner"
+  },
+  "crearCena": {
+    "titulo": "Create Dinner",
+    "subtitulo": "Schedule a new dinner and\ninvite your friends to join.",
+    "etiquetaTitulo": "Dinner title",
+    "placeholderTitulo": "Christmas dinner",
+    "etiquetaFecha": "Date and time",
+    "placeholderFecha": "2026-12-24 19:00",
+    "etiquetaUbicacion": "Location (GPS)",
+    "placeholderUbicacion": "(x,y) optional"
+  },
+  "detalleCena": {
+    "etiquetaFecha": "Date and time",
+    "etiquetaUbicacion": "Location",
+    "sinUbicacion": "No location",
+    "etiquetaCreada": "Created",
+    "etiquetaId": "Id",
+    "etiquetaHost": "Host",
+    "invitados": "Guests",
+    "platos": "Dishes",
+    "verPlatos": "View dishes",
+    "vacio": "Could not load the dinner"
+  },
+  "invitados": {
+    "anfitrion": "Host",
+    "tu": "You",
+    "invitado": "Guest",
+    "vacio": "No guests yet.",
+    "anadir": "Add",
+    "modalTitulo": "Add to the dinner",
+    "sinCandidatos": "No more users to add.",
+    "cerrar": "Close"
+  },
+  "platos": {
+    "titulo": "Dishes",
+    "vacio": "No dishes yet",
+    "descripcion": "{{tipo}} · quantity {{cantidad}}",
+    "crear": {
+      "titulo": "Create Dish",
+      "subtitulo": "Add a dish to the dinner\nmenu.",
+      "etiquetaNombre": "Dish name",
+      "placeholderNombre": "Salad",
+      "etiquetaTipo": "Dish type",
+      "tipoEntrante": "Starter",
+      "tipoPrincipal": "Main",
+      "tipoPostre": "Dessert",
+      "etiquetaCantidad": "Quantity",
+      "placeholderCantidad": "1",
+      "boton": "Create Dish"
+    }
+  },
+  "noticias": {
+    "vacio": "No news yet.",
+    "prioridadAlta": "High",
+    "prioridadMedia": "Medium",
+    "prioridadBaja": "Low"
+  }
+}

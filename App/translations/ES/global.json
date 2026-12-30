@@ -1,0 +1,98 @@
+{
+  "comun": {
+    "inicio": "Inicio",
+    "tabInicio": "Inicio",
+    "tabCenas": "Cenas",
+    "resumen": "Resumen",
+    "cenasDisponibles": "Cenas disponibles",
+    "platosARepartir": "Platos a repartir",
+    "proximaCena": "Próxima cena",
+    "sinCenasProximas": "Sin cenas próximas",
+    "noticias": "Noticias",
+    "sesion": "Sesión",
+    "cerrarSesion": "Cerrar sesión",
+    "cargando": "…",
+    "etiquetaCorreo": "Correo electrónico",
+    "placeholderCorreo": "example@gmail.com",
+    "etiquetaContrasena": "Contraseña",
+    "placeholderContrasena": "••••••••"
+  },
+  "signin": {
+    "titulo": "Inicia Sesión",
+    "bienvenida": "Bienvenido de nuevo, nos alegra verte por aquí.\nIngresa tus datos para continuar.",
+    "entrar": "Entrar",
+    "sinCuenta": "¿No tienes cuenta?",
+    "registrate": "Registrate"
+  },
+  "signup": {
+    "titulo": "Crear Cuenta",
+    "bienvenida": "Prepáralo para estas fiestas, ¡será divertido!\nCompleta tus datos para registrarte.",
+    "etiquetaNombre": "Nombre",
+    "placeholderNombre": "Tu nombre",
+    "etiquetaConfirmacion": "Confirmar contraseña",
+    "registrarme": "Registrarme",
+    "tienesCuenta": "¿Ya tienes cuenta?",
+    "iniciaSesion": "Inicia Sesión"
+  },
+  "cenas": {
+    "titulo": "Tus cenas",
+    "vacio": "No tienes cenas programadas",
+    "eliminarCena": "Eliminar cena"
+  },
+  "crearCena": {
+    "titulo": "Crear Cena",
+    "subtitulo": "Programa una nueva cena y\ninvita a tus amigos a unirse.",
+    "etiquetaTitulo": "Título de la cena",
+    "placeholderTitulo": "Cena de navidad",
+    "etiquetaFecha": "Fecha y hora",
+    "placeholderFecha": "2026-12-24 19:00",
+    "etiquetaUbicacion": "Ubicación (GPS)",
+    "placeholderUbicacion": "(x,y) opcional"
+  },
+  "detalleCena": {
+    "etiquetaFecha": "Fecha y hora",
+    "etiquetaUbicacion": "Ubicación",
+    "sinUbicacion": "Sin ubicación",
+    "etiquetaCreada": "Creada",
+    "etiquetaId": "Id",
+    "etiquetaHost": "Host",
+    "invitados": "Invitados",
+    "platos": "Platos",
+    "verPlatos": "Ver platos",
+    "vacio": "No se pudo cargar la cena"
+  },
+  "invitados": {
+    "anfitrion": "Anfitrión",
+    "tu": "Tú",
+    "invitado": "Invitado",
+    "vacio": "Todavía no hay invitados.",
+    "anadir": "Añadir",
+    "modalTitulo": "Añadir a la cena",
+    "sinCandidatos": "No hay más usuarios que añadir.",
+    "cerrar": "Cerrar"
+  },
+  "platos": {
+    "titulo": "Platos",
+    "vacio": "Todavía no hay platos",
+    "descripcion": "{{tipo}} · cantidad {{cantidad}}",
+    "crear": {
+      "titulo": "Crear Plato",
+      "subtitulo": "Añade un plato al menú\nde la cena.",
+      "etiquetaNombre": "Nombre del plato",
+      "placeholderNombre": "Ensalada",
+      "etiquetaTipo": "Tipo de plato",
+      "tipoEntrante": "Entrante",
+      "tipoPrincipal": "Principal",
+      "tipoPostre": "Postre",
+      "etiquetaCantidad": "Cantidad",
+      "placeholderCantidad": "1",
+      "boton": "Crear Plato"
+    }
+  },
+  "noticias": {
+    "vacio": "Todavía no hay noticias.",
+    "prioridadAlta": "Alta",
+    "prioridadMedia": "Media",
+    "prioridadBaja": "Baja"
+  }
+}

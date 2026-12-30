@@ -4,6 +4,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { crearPlato } from '@/service/PlatosService'
 import { TipoPlato } from '@/models/Plato'
+import { useTranslation } from 'react-i18next'
 
 type FormularioPlato = {
   nombre: string
@@ -14,6 +15,7 @@ type FormularioPlato = {
 export default function crear() {
   const router = useRouter()
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const params = useLocalSearchParams()
   const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
   const [formulario, setFormulario] = useState<FormularioPlato>({
@@ -55,49 +57,46 @@ export default function crear() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.contenido}>
-        <Text style={styles.titulo}>Crear Plato</Text>
-        <Text style={styles.subtitulo}>
-          Añade un plato al menú
-          {'\n'}de la cena.
-        </Text>
+        <Text style={styles.titulo}>{t("platos.crear.titulo")}</Text>
+        <Text style={styles.subtitulo}>{t("platos.crear.subtitulo")}</Text>
 
         <TextInput
-          label="Nombre del plato"
-          placeholder="Ensalada"
+          label={t("platos.crear.etiquetaNombre")}
+          placeholder={t("platos.crear.placeholderNombre")}
           mode="outlined"
           style={styles.campo}
           value={formulario.nombre}
           onChangeText={(valor) => handlechange('nombre', valor)}
         />
 
-        <Text style={styles.etiquetaTipos}>Tipo de plato</Text>
+        <Text style={styles.etiquetaTipos}>{t("platos.crear.etiquetaTipo")}</Text>
         <View style={styles.filaTipos}>
           <Button
             mode={formulario.tipo === 'entrante' ? 'contained' : 'outlined'}
             onPress={() => elegirTipo('entrante')}
             style={styles.botonTipo}
           >
-            Entrante
+            {t("platos.crear.tipoEntrante")}
           </Button>
           <Button
             mode={formulario.tipo === 'principal' ? 'contained' : 'outlined'}
             onPress={() => elegirTipo('principal')}
             style={styles.botonTipo}
           >
-            Principal
+            {t("platos.crear.tipoPrincipal")}
           </Button>
           <Button
             mode={formulario.tipo === 'postre' ? 'contained' : 'outlined'}
             onPress={() => elegirTipo('postre')}
             style={styles.botonTipo}
           >
-            Postre
+            {t("platos.crear.tipoPostre")}
           </Button>
         </View>
 
         <TextInput
-          label="Cantidad"
-          placeholder="1"
+          label={t("platos.crear.etiquetaCantidad")}
+          placeholder={t("platos.crear.placeholderCantidad")}
           mode="outlined"
           keyboardType="numeric"
           style={styles.campo}
@@ -111,7 +110,7 @@ export default function crear() {
           style={styles.boton}
           contentStyle={styles.botonContenido}
         >
-          Crear Plato
+          {t("platos.crear.boton")}
         </Button>
       </ScrollView>
     </KeyboardAvoidingView>

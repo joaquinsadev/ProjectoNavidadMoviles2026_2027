@@ -6,10 +6,12 @@ import { useCallback, useState } from 'react'
 import { Plato } from '@/models/Plato'
 import { listarPlatos } from '@/service/PlatosService'
 import { useAuth } from '@/providers/AuthProvider'
+import { useTranslation } from 'react-i18next'
 
 export default function platos() {
   const router = useRouter()
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const { sesion } = useAuth()
   const params = useLocalSearchParams()
   const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
@@ -28,6 +30,10 @@ export default function platos() {
       console.log(`error al listar los platos: ${error}`)
     }
   }
+  
+  function cambiartipo(tipo:string):string{
+    return (tipo == "entrante")?"tipoEntrante":(tipo == "principal")?"tipoPrincipal":"tipoPostre"
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -39,17 +45,17 @@ export default function platos() {
 
   return (
     <View style={styles.contenedor}>
-      <Text style={styles.titulo}>Platos</Text>
+      <Text style={styles.titulo}>{t("platos.titulo")}</Text>
       <FlatList
         data={platos}
         keyExtractor={(plato) => plato.id}
         ListEmptyComponent={
-          <Text style={styles.vacio}>Todavía no hay platos</Text>
+          <Text style={styles.vacio}>{t("platos.vacio")}</Text>
         }
         renderItem={({ item }) => (
           <List.Item
             title={item.nombre}
-            description={`${item.tipo} · cantidad ${item.cantidad}`}
+            description={t("platos.descripcion", { tipo: t(`platos.crear.${cambiartipo(item.tipo)}`), cantidad: item.cantidad })}
             style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
           />
         )}

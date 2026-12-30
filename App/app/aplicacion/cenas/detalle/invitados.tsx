@@ -5,9 +5,11 @@ import { useAuth } from '@/providers/AuthProvider'
 import { Invitado } from '@/models/Invitado'
 import { Usuario } from '@/models/Usuario'
 import { listarInvitados, listarUsuarios, obtenerUsuario, invitar } from '@/service/InvitadosService'
+import { useTranslation } from 'react-i18next'
 
 export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: string }) {
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const { sesion } = useAuth()
   const usuarioActualId = sesion?.user?.id ?? ''
   const esAnfitrion = usuarioActualId !== '' && usuarioActualId === hostId
@@ -42,9 +44,9 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
 
   function nombreDe(usuarioId: string): string {
     if (usuarioId === usuarioActualId) {
-      return 'Tú'
+      return t("invitados.tu")
     }
-    return usuarios.find((usuario) => usuario.id === usuarioId)?.nombre ?? 'Invitado'
+    return usuarios.find((usuario) => usuario.id === usuarioId)?.nombre ?? t("invitados.invitado")
   }
 
   async function abrirModal() {
@@ -65,8 +67,8 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
   return (
     <View style={styles.lista}>
       <View style={[styles.filaAnfitrion, { backgroundColor: theme.colors.surface }]}>
-        <Text style={[styles.etiqueta, { color: theme.colors.tertiary }]}>Anfitrión</Text>
-        <Text style={[styles.nombre, { color: theme.colors.tertiary }]}>{anfitrion?.nombre ?? 'Anfitrión'}</Text>
+        <Text style={[styles.etiqueta, { color: theme.colors.tertiary }]}>{t("invitados.anfitrion")}</Text>
+        <Text style={[styles.nombre, { color: theme.colors.tertiary }]}>{anfitrion?.nombre ?? t("invitados.anfitrion")}</Text>
       </View>
 
       {invitados.map((invitado) => (
@@ -76,12 +78,12 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
       ))}
 
       {invitados.length === 0 ? (
-        <Text style={[styles.vacio, { color: theme.colors.onSurfaceVariant }]}>Todavía no hay invitados.</Text>
+        <Text style={[styles.vacio, { color: theme.colors.onSurfaceVariant }]}>{t("invitados.vacio")}</Text>
       ) : null}
 
       {esAnfitrion ? (
         <Button mode="outlined" onPress={abrirModal} style={styles.botonAnadir}>
-          Añadir
+          {t("invitados.anadir")}
         </Button>
       ) : null}
 
@@ -91,25 +93,25 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
           onDismiss={() => setModalVisible(false)}
           contentContainerStyle={[styles.modalContenido, { backgroundColor: theme.colors.background }]}
         >
-          <Text style={styles.modalTitulo}>Añadir a la cena</Text>
+          <Text style={styles.modalTitulo}>{t("invitados.modalTitulo")}</Text>
 
           {candidatos.length === 0 ? (
             <Text style={[styles.vacio, { color: theme.colors.onSurfaceVariant }]}>
-              No hay más usuarios que añadir.
+              {t("invitados.sinCandidatos")}
             </Text>
           ) : (
             candidatos.map((usuario) => (
               <View key={usuario.id} style={styles.filaCandidato}>
                 <Text style={styles.nombreCandidato}>{usuario.nombre}</Text>
                 <Button mode="outlined" compact onPress={() => invitarUsuario(usuario.id)}>
-                  Añadir
+                  {t("invitados.anadir")}
                 </Button>
               </View>
             ))
           )}
 
           <Button mode="text" onPress={() => setModalVisible(false)}>
-            Cerrar
+            {t("invitados.cerrar")}
           </Button>
         </Modal>
       </Portal>

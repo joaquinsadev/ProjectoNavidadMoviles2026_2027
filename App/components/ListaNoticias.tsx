@@ -4,13 +4,15 @@ import { useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { Noticia, TipoPrioridad } from '@/models/Noticia'
 import { noticiasCenasProximas, noticiasCenasSinInvitados, noticiasCenasSinPlatos } from '@/service/NoticiasService'
+import { useTranslation } from 'react-i18next'
 
 const ORDEN_PRIORIDAD: Record<TipoPrioridad, number> = { alta: 0, media: 1, baja: 2 }
 
-const ETIQUETA_PRIORIDAD: Record<TipoPrioridad, string> = { alta: 'Alta', media: 'Media', baja: 'Baja' }
+const CLAVE_PRIORIDAD: Record<TipoPrioridad, string> = { alta: 'noticias.prioridadAlta', media: 'noticias.prioridadMedia', baja: 'noticias.prioridadBaja' }
 
 export default function ListaNoticias() {
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const [noticias, setNoticias] = useState<Noticia[]>([])
 
   async function cargarNoticias() {
@@ -43,7 +45,7 @@ export default function ListaNoticias() {
   if (noticias.length === 0) {
     return (
       <Text style={[styles.vacia, { color: theme.colors.onSecondaryContainer }]}>
-        Todavía no hay noticias.
+        {t("noticias.vacio")}
       </Text>
     )
   }
@@ -53,7 +55,7 @@ export default function ListaNoticias() {
       {noticias.map((noticia) => (
         <View key={noticia.id} style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
           <Text style={[styles.prioridad, { color: colorPrioridad[noticia.prioridad] }]}>
-            {ETIQUETA_PRIORIDAD[noticia.prioridad]}
+            {t(CLAVE_PRIORIDAD[noticia.prioridad])}
           </Text>
           <Text style={[styles.descripcion, { color: theme.colors.onSurface }]}>{noticia.descripcion}</Text>
         </View>

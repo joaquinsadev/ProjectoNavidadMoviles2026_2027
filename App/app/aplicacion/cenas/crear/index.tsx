@@ -5,6 +5,7 @@ import type { Href } from 'expo-router'
 import { useState } from 'react'
 import { crearCena } from '@/service/CenasService'
 import { useAuth } from '@/providers/AuthProvider'
+import { useTranslation } from 'react-i18next'
 
 type FormularioCena = {
   titulo: string
@@ -16,6 +17,7 @@ export default function crear() {
   const router = useRouter()
   const theme = useTheme()
   const { sesion } = useAuth()
+  const [t] = useTranslation("global")
   const [formulario, setFormulario] = useState<FormularioCena>({
     titulo: '',
     fecha: '',
@@ -51,15 +53,12 @@ export default function crear() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.contenido}>
-        <Text style={styles.titulo}>Crear Cena</Text>
-        <Text style={styles.subtitulo}>
-          Programa una nueva cena y
-          {'\n'}invita a tus amigos a unirse.
-        </Text>
+        <Text style={styles.titulo}>{t("crearCena.titulo")}</Text>
+        <Text style={styles.subtitulo}>{t("crearCena.subtitulo")}</Text>
 
         <TextInput
-          label="Título de la cena"
-          placeholder="Cena de navidad"
+          label={t("crearCena.etiquetaTitulo")}
+          placeholder={t("crearCena.placeholderTitulo")}
           mode="outlined"
           style={styles.campo}
           value={formulario.titulo}
@@ -67,8 +66,8 @@ export default function crear() {
         />
 
         <TextInput
-          label="Fecha y hora"
-          placeholder="2026-12-24 19:00"
+          label={t("crearCena.etiquetaFecha")}
+          placeholder={t("crearCena.placeholderFecha")}
           mode="outlined"
           style={styles.campo}
           value={formulario.fecha}
@@ -76,8 +75,8 @@ export default function crear() {
         />
 
         <TextInput
-          label="Ubicación (GPS)"
-          placeholder="(x,y) opcional"
+          label={t("crearCena.etiquetaUbicacion")}
+          placeholder={t("crearCena.placeholderUbicacion")}
           mode="outlined"
           style={styles.campo}
           value={formulario.ubicacion}
@@ -90,7 +89,7 @@ export default function crear() {
           style={styles.boton}
           contentStyle={styles.botonContenido}
         >
-          Crear Cena
+          {t("crearCena.titulo")}
         </Button>
       </ScrollView>
     </KeyboardAvoidingView>

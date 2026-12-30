@@ -3,6 +3,7 @@ import { Text, TextInput, Button, useTheme } from 'react-native-paper'
 import { Link, useRouter } from 'expo-router'
 import type { Href } from 'expo-router'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '@/libs/supabase'
 
 type FormularioSignup = {
@@ -17,6 +18,7 @@ type FormularioSignup = {
 export default function signup() {
   const router = useRouter()
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const [formulario, setFormulario] = useState<FormularioSignup>({
     nombre: '',
     email: '',
@@ -71,15 +73,12 @@ export default function signup() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.contenido}>
-        <Text style={styles.titulo}>Crear Cuenta</Text>
-        <Text style={styles.subtitulo}>
-          Prepáralo para estas fiestas, ¡será divertido!
-          {'\n'}Completa tus datos para registrarte.
-        </Text>
+        <Text style={styles.titulo}>{t("signup.titulo")}</Text>
+        <Text style={styles.subtitulo}>{t("signup.bienvenida")}</Text>
 
         <TextInput
-          label="Nombre"
-          placeholder="Tu nombre"
+          label={t("signup.etiquetaNombre")}
+          placeholder={t("signup.placeholderNombre")}
           mode="outlined"
           style={[styles.campoRelleno, { backgroundColor: theme.colors.surfaceVariant }]}
           autoCapitalize="words"
@@ -88,8 +87,8 @@ export default function signup() {
         />
 
         <TextInput
-          label="Correo electrónico"
-          placeholder="example@gmail.com"
+          label={t("comun.etiquetaCorreo")}
+          placeholder={t("comun.placeholderCorreo")}
           mode="outlined"
           style={[styles.campoRelleno, { backgroundColor: theme.colors.surfaceVariant }]}
           autoComplete="email"
@@ -100,8 +99,8 @@ export default function signup() {
         />
 
         <TextInput
-          label="Contraseña"
-          placeholder="••••••••"
+          label={t("comun.etiquetaContrasena")}
+          placeholder={t("comun.placeholderContrasena")}
           mode="outlined"
           style={styles.campoBorde}
           autoCapitalize="none"
@@ -119,8 +118,8 @@ export default function signup() {
         />
 
         <TextInput
-          label="Confirmar contraseña"
-          placeholder="••••••••"
+          label={t("signup.etiquetaConfirmacion")}
+          placeholder={t("comun.placeholderContrasena")}
           mode="outlined"
           style={styles.campoBorde}
           autoCapitalize="none"
@@ -143,13 +142,13 @@ export default function signup() {
           style={styles.boton}
           contentStyle={styles.botonContenido}
         >
-          Registrarme
+          {t("signup.registrarme")}
         </Button>
 
         <View style={styles.pie}>
-          <Text style={styles.pieTexto}>¿Ya tienes cuenta?</Text>
+          <Text style={styles.pieTexto}>{t("signup.tienesCuenta")}</Text>
           <Link href="/signin">
-            <Button mode="text" labelStyle={styles.enlace}>Inicia Sesión</Button>
+            <Button mode="text" labelStyle={styles.enlace}>{t("signup.iniciaSesion")}</Button>
           </Link>
         </View>
       </ScrollView>

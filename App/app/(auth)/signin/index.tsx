@@ -3,6 +3,7 @@ import { Text, TextInput, Button, useTheme } from 'react-native-paper'
 import { Link, useRouter } from 'expo-router'
 import type { Href } from 'expo-router'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '@/libs/supabase'
 
 type FormularioSignin = {
@@ -13,6 +14,7 @@ type FormularioSignin = {
 export default function signin() {
   const router = useRouter()
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const [formulario, setFormulario] = useState<FormularioSignin>({
     email: '',
     contrasena: '',
@@ -49,15 +51,12 @@ export default function signin() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.contenido}>
-        <Text style={styles.titulo}>Inicia Sesión</Text>
-        <Text style={styles.subtitulo}>
-          Bienvenido de nuevo, nos alegra verte por aquí.
-          {'\n'}Ingresa tus datos para continuar.
-        </Text>
+        <Text style={styles.titulo}>{t("signin.titulo")}</Text>
+        <Text style={styles.subtitulo}>{t("signin.bienvenida")}</Text>
 
         <TextInput
-          label="Correo electrónico"
-          placeholder="example@gmail.com"
+          label={t("comun.etiquetaCorreo")}
+          placeholder={t("comun.placeholderCorreo")}
           mode="outlined"
           style={[styles.campoRelleno, { backgroundColor: theme.colors.surfaceVariant }]}
           autoComplete="email"
@@ -68,8 +67,8 @@ export default function signin() {
         />
 
         <TextInput
-          label="Contraseña"
-          placeholder="••••••••"
+          label={t("comun.etiquetaContrasena")}
+          placeholder={t("comun.placeholderContrasena")}
           mode="outlined"
           style={styles.campoBorde}
           autoCapitalize="none"
@@ -92,13 +91,13 @@ export default function signin() {
           style={styles.boton}
           contentStyle={styles.botonContenido}
         >
-          Entrar
+          {t("signin.entrar")}
         </Button>
 
         <View style={styles.pie}>
-          <Text style={styles.pieTexto}>¿No tienes cuenta?</Text>
+          <Text style={styles.pieTexto}>{t("signin.sinCuenta")}</Text>
           <Link href="/signup">
-            <Button mode="text" labelStyle={styles.enlace}>Registrate</Button>
+            <Button mode="text" labelStyle={styles.enlace}>{t("signin.registrate")}</Button>
           </Link>
         </View>
       </ScrollView>

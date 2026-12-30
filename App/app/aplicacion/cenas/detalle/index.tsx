@@ -5,9 +5,11 @@ import type { Href } from 'expo-router'
 import { Cena } from '@/models/Cena'
 import { formatearFecha } from '@/libs/Fechas'
 import Invitados from './invitados'
+import { useTranslation } from 'react-i18next'
 
 export default function detalle() {
   const theme = useTheme()
+  const [t] = useTranslation("global")
   const params = useLocalSearchParams()
   const router = useRouter()
   const crudo = typeof params.cena === 'string' ? params.cena : undefined
@@ -21,29 +23,29 @@ export default function detalle() {
             <Text style={styles.titulo}>{cena.titulo}</Text>
 
             <View style={[styles.ficha, { backgroundColor: theme.colors.surfaceVariant }]}>
-              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Fecha y hora</Text>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("detalleCena.etiquetaFecha")}</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{formatearFecha(cena.fecha)}</Text>
 
-              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Ubicación</Text>
-              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.ubicacion ?? 'Sin ubicación'}</Text>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("detalleCena.etiquetaUbicacion")}</Text>
+              <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.ubicacion ?? t("detalleCena.sinUbicacion")}</Text>
 
-              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Creada</Text>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("detalleCena.etiquetaCreada")}</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{formatearFecha(cena.created_at)}</Text>
 
-              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Id</Text>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("detalleCena.etiquetaId")}</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.id}</Text>
 
-              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>Host</Text>
+              <Text style={[styles.etiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("detalleCena.etiquetaHost")}</Text>
               <Text style={[styles.valor, { color: theme.colors.onSurface }]}>{cena.host_id}</Text>
             </View>
 
             <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
-              <Text style={styles.apartadoTitulo}>Invitados</Text>
+              <Text style={styles.apartadoTitulo}>{t("detalleCena.invitados")}</Text>
               <Invitados cenaId={cena.id} hostId={cena.host_id} />
             </View>
 
             <View style={[styles.apartado, { backgroundColor: theme.colors.surfaceVariant }]}>
-              <Text style={styles.apartadoTitulo}>Platos</Text>
+              <Text style={styles.apartadoTitulo}>{t("detalleCena.platos")}</Text>
               <Button
                 mode="outlined"
                 onPress={() => {
@@ -53,12 +55,12 @@ export default function detalle() {
                   router.push(`/aplicacion/cenas/platos?cenaId=${encodeURIComponent(cena.id)}&hostId=${encodeURIComponent(cena.host_id)}` as Href)
                 }}
               >
-                Ver platos
+                {t("detalleCena.verPlatos")}
               </Button>
             </View>
           </>
         ) : (
-          <Text style={styles.vacio}>No se pudo cargar la cena</Text>
+          <Text style={styles.vacio}>{t("detalleCena.vacio")}</Text>
         )}
       </ScrollView>
     </View>

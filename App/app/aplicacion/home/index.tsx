@@ -8,6 +8,7 @@ import { Cena } from '@/models/Cena'
 import { contarCenasDisponibles, contarPlatosPorRepartir, obtenerCenaProxima } from '@/service/ResumenService'
 import { formatearFecha } from '@/libs/Fechas'
 import ListaNoticias from '@/components/ListaNoticias'
+import { useTranslation } from 'react-i18next'
 
 export default function Home() {
   const theme = useTheme()
@@ -16,6 +17,7 @@ export default function Home() {
   const [cantidadCenas, setCantidadCenas] = useState(0)
   const [platosRepartir, setPlatosRepartir] = useState(0)
   const [proximaCena, setProximaCena] = useState<Cena | null>(null)
+  const [t,i18n] = useTranslation("global")
 
   async function cargarResumen() {
     try {
@@ -53,26 +55,26 @@ export default function Home() {
   return (
     <View style={[styles.fondo, { backgroundColor: theme.colors.background }]}>
       <View style={styles.contenido}>
-        <Text style={styles.titulo}>Inicio</Text>
+        <Text style={styles.titulo}>{t("comun.inicio")}</Text>
 
         <View style={[styles.seccion, { backgroundColor: theme.colors.primaryContainer }]}>
-          <Text style={[styles.tituloSeccion, { color: theme.colors.onPrimaryContainer }]}>Resumen</Text>
+          <Text style={[styles.tituloSeccion, { color: theme.colors.onPrimaryContainer }]}>{t("comun.resumen")}</Text>
           <View style={styles.grid}>
             <View style={styles.fila}>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Cenas disponibles</Text>
-                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? cantidadCenas : '…'}</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("comun.cenasDisponibles")}</Text>
+                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? cantidadCenas : t("comun.cargando")}</Text>
               </View>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Platos a repartir</Text>
-                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? platosRepartir : '…'}</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("comun.platosARepartir")}</Text>
+                <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>{cargado ? platosRepartir : t("comun.cargando")}</Text>
               </View>
             </View>
             <View style={styles.fila}>
               <View style={[styles.carta, { backgroundColor: theme.colors.surface }]}>
-                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>Próxima cena</Text>
+                <Text style={[styles.cartaEtiqueta, { color: theme.colors.onSurfaceVariant }]}>{t("comun.proximaCena")}</Text>
                 <Text style={[styles.cartaValor, { color: theme.colors.onSurface }]}>
-                  {cargado ? (proximaCena?.titulo ?? 'Sin cenas próximas') : '…'}
+                  {cargado ? (proximaCena?.titulo ?? t("comun.sinCenasProximas")) : t("comun.cargando")}
                 </Text>
                 {cargado && proximaCena ? (
                   <Text style={[styles.cartaDetalle, { color: pasadasDeProxima ? theme.colors.error : theme.colors.primary }]}>{formatearFecha(proximaCena.fecha)}</Text>
@@ -83,14 +85,19 @@ export default function Home() {
         </View>
 
         <View style={[styles.seccion, { backgroundColor: theme.colors.secondaryContainer }]}>
-          <Text style={[styles.tituloSeccion, { color: theme.colors.onSecondaryContainer }]}>Noticias</Text>
+          <Text style={[styles.tituloSeccion, { color: theme.colors.onSecondaryContainer }]}>{t("comun.noticias")}</Text>
           <ListaNoticias />
         </View>
 
+        <View>
+            <Button onPress={()=> i18n.changeLanguage("es")}>es</Button>
+            <Button onPress={()=> i18n.changeLanguage("en")} >en</Button>
+        </View>
+
         <View style={[styles.seccion, { backgroundColor: theme.colors.tertiaryContainer }]}>
-          <Text style={[styles.tituloSeccion, { color: theme.colors.onTertiaryContainer }]}>Sesión</Text>
+          <Text style={[styles.tituloSeccion, { color: theme.colors.onTertiaryContainer }]}>{t("comun.sesion")}</Text>
           <Button mode="outlined" onPress={cerrarSesion} style={styles.botonLogout}>
-            Cerrar sesión
+            {t("comun.cerrarSesion")}
           </Button>
         </View>
       </View>
