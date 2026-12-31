@@ -9,6 +9,7 @@ import { contarCenasDisponibles, contarPlatosPorRepartir, obtenerCenaProxima } f
 import { formatearFecha } from '@/libs/Fechas'
 import ListaNoticias from '@/components/ListaNoticias'
 import { useTranslation } from 'react-i18next'
+import { impacto } from '@/libs/haptica'
 
 export default function Home() {
   const theme = useTheme()
@@ -44,6 +45,7 @@ export default function Home() {
   const pasadasDeProxima = proximaCena !== null && new Date(proximaCena.fecha).getTime() < Date.now()
 
   async function cerrarSesion() {
+    impacto('medio')
     const { error } = await supabase.auth.signOut()
     if (error) {
       console.log(`error al cerrar la sesion: ${error}`)

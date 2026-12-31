@@ -9,6 +9,7 @@ import { listarCenas, eliminarCena } from '@/service/CenasService'
 import { formatearFecha } from '@/libs/Fechas'
 import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
+import { impacto } from '@/libs/haptica'
 
 export default function Index() {
   const router = useRouter()
@@ -51,6 +52,7 @@ export default function Index() {
     if (!sesion) {
       return
     }
+    impacto('pesado')
 
     try {
       await eliminarCena(cena.id, sesion.user.id)
@@ -98,7 +100,10 @@ export default function Index() {
       <FAB
         icon="plus"
         style={styles.botonPlus}
-        onPress={() => router.push('/aplicacion/cenas/crear' as Href)}
+        onPress={() => {
+          impacto('ligero')
+          router.push('/aplicacion/cenas/crear' as Href)
+        }}
       />
     </View>
   )

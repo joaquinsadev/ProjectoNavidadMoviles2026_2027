@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { crearPlato } from '@/service/PlatosService'
 import { TipoPlato } from '@/models/Plato'
 import { useTranslation } from 'react-i18next'
+import { seleccion, notificar } from '@/libs/haptica'
 
 type FormularioPlato = {
   nombre: string
@@ -29,6 +30,7 @@ export default function crear() {
   }
 
   function elegirTipo(tipo: TipoPlato) {
+    seleccion()
     setFormulario((anterior) => ({ ...anterior, tipo }))
   }
 
@@ -45,9 +47,11 @@ export default function crear() {
         formulario.cantidad.trim() === '' ? 1 : Number(formulario.cantidad.trim())
       )
 
+      notificar('exito')
       router.back()
     } catch (error) {
       console.log(`error al crear el plato: ${error}`)
+      notificar('error')
     }
   }
 

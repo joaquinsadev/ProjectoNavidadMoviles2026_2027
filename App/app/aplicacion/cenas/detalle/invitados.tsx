@@ -6,6 +6,7 @@ import { Invitado } from '@/models/Invitado'
 import { Usuario } from '@/models/Usuario'
 import { listarInvitados, listarUsuarios, obtenerUsuario, invitar } from '@/service/InvitadosService'
 import { useTranslation } from 'react-i18next'
+import { impacto, notificar } from '@/libs/haptica'
 
 export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: string }) {
   const theme = useTheme()
@@ -60,6 +61,7 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
   }
 
   async function abrirModal() {
+    impacto('ligero')
     await cargar()
     setModalVisible(true)
   }
@@ -69,8 +71,10 @@ export default function Invitados({ cenaId, hostId }: { cenaId: string; hostId: 
       await invitar(cenaId, usuarioId)
       await cargar()
       setModalVisible(false)
+      notificar('exito')
     } catch (error) {
       console.log(`error al invitar: ${error}`)
+      notificar('error')
     }
   }
 

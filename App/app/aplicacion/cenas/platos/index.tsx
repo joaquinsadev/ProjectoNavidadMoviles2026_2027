@@ -7,6 +7,7 @@ import { Plato } from '@/models/Plato'
 import { listarPlatos } from '@/service/PlatosService'
 import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
+import { impacto } from '@/libs/haptica'
 
 export default function platos() {
   const router = useRouter()
@@ -80,7 +81,10 @@ export default function platos() {
         <FAB
           icon="plus"
           style={styles.botonPlus}
-          onPress={() => router.push(`/aplicacion/cenas/platos/crear?cenaId=${encodeURIComponent(cenaId ?? '')}` as Href)}
+          onPress={() => {
+            impacto('ligero')
+            router.push(`/aplicacion/cenas/platos/crear?cenaId=${encodeURIComponent(cenaId ?? '')}` as Href)
+          }}
         />
       ) : null}
     </View>

@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { crearCena } from '@/service/CenasService'
 import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
+import { notificar } from '@/libs/haptica'
 
 type FormularioCena = {
   titulo: string
@@ -41,9 +42,11 @@ export default function crear() {
         formulario.ubicacion.trim() === '' ? null : formulario.ubicacion.trim()
       )
 
+      notificar('exito')
       router.replace('/aplicacion/cenas' as Href)
     } catch (error) {
       console.log(`error al crear la cena: ${error}`)
+      notificar('error')
     }
   }
 
