@@ -65,34 +65,3 @@ export async function eliminarPlato(id: string): Promise<void> {
     throw error
   }
 }
-
-export async function asignarPlato(platoId: string, invitadoId: string): Promise<Plato> {
-  const { data, error } = await supabase
-    .from('platos')
-    .update({
-      asignado_invitado_id: invitadoId,
-    })
-    .eq('id', platoId)
-    .select()
-    .single()
-
-  if (error) {
-    console.log(error)
-    throw error
-  }
-
-  return data
-}
-
-export async function liberarPlato(platoId: string): Promise<void> {
-  const { error } = await supabase
-    .from('platos')
-    .update({
-      asignado_invitado_id: null,
-    })
-    .eq('id', platoId)
-
-  if (error) {
-    throw error
-  }
-}

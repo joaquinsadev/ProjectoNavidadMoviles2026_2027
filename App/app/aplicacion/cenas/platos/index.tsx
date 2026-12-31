@@ -68,6 +68,9 @@ export default function platos() {
             title={item.nombre}
             description={t("platos.descripcion", { tipo: t(`platos.crear.${cambiartipo(item.tipo)}`), cantidad: item.cantidad })}
             style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
+            onPress={() => {
+              router.push(`/aplicacion/cenas/platos/detalle?plato=${encodeURIComponent(JSON.stringify(item))}&cenaId=${encodeURIComponent(cenaId ?? '')}&hostId=${encodeURIComponent(hostId ?? '')}` as Href)
+            }}
           />
         )}
         refreshControl={<RefreshControl 

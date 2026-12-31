@@ -89,6 +89,18 @@
       "boton": "Crear Plato"
     }
   },
+  "detallePlato": {
+    "etiquetaTipo": "Tipo",
+    "etiquetaCantidad": "Cantidad",
+    "etiquetaAsignada": "Asignada",
+    "asignados": "Asignados",
+    "cantidadAsignada": "Cantidad asignada: {{cantidad}}",
+    "vacioAsignados": "Todavía nadie se ha asignado",
+    "asignarme": "Asignarme al plato",
+    "ocupado": "Este plato ya está ocupado",
+    "yaAsignado": "Ya estás asignado",
+    "noCargado": "No se pudo cargar el plato"
+  },
   "noticias": {
     "vacio": "Todavía no hay noticias.",
     "prioridadAlta": "Alta",

@@ -89,6 +89,18 @@
       "boton": "Create Dish"
     }
   },
+  "detallePlato": {
+    "etiquetaTipo": "Type",
+    "etiquetaCantidad": "Quantity",
+    "etiquetaAsignada": "Assigned",
+    "asignados": "Assigned guests",
+    "cantidadAsignada": "Assigned amount: {{cantidad}}",
+    "vacioAsignados": "Nobody has been assigned yet",
+    "asignarme": "Assign me to this dish",
+    "ocupado": "This dish is already full",
+    "yaAsignado": "You are already assigned",
+    "noCargado": "Could not load the dish"
+  },
   "noticias": {
     "vacio": "No news yet.",
     "prioridadAlta": "High",
