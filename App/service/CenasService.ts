@@ -1,7 +1,7 @@
 import { supabase } from "@/libs/supabase"
 import { Cena } from "@/models/Cena"
 
-export async function crearCena(usuarioId: string, titulo: string, fecha: string, ubicacion: string | null): Promise<Cena> {
+export async function crearCena(usuarioId: string, titulo: string, fecha: string, ubicacion: string | null, icono: string | null): Promise<Cena> {
   const { data, error } = await supabase
     .from('cenas')
     .insert({
@@ -9,6 +9,7 @@ export async function crearCena(usuarioId: string, titulo: string, fecha: string
       host_id: usuarioId,
       fecha,
       ubicacion,
+      icono,
     })
     .select()
     .single()

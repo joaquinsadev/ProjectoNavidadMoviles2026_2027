@@ -1,5 +1,6 @@
-import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
+import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, Pressable } from 'react-native'
 import { Text, TextInput, Button, useTheme } from 'react-native-paper'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import type { Href } from 'expo-router'
 import { useState } from 'react'
@@ -8,10 +9,15 @@ import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
 import { notificar } from '@/libs/haptica'
 
+const ICONOS = ['party-popper','gift','gift-open','cake','cookie','star','heart','snowflake','tree','calendar','fire','fireplace'];
+const ICONO_POR_DEFECTO = 'party-popper';
+type NombreIcono = keyof typeof MaterialCommunityIcons.glyphMap;
+
 type FormularioCena = {
   titulo: string
   fecha: string
   ubicacion: string
+  icono: string | null
 }
 
 export default function crear() {
@@ -23,6 +29,7 @@ export default function crear() {
     titulo: '',
     fecha: '',
     ubicacion: '',
+    icono: "gift",
   })
 
   function handlechange(campo: keyof FormularioCena, valor: string) {
@@ -34,12 +41,14 @@ export default function crear() {
       return
     }
 
+    console.log(formulario.icono)
     try {
       await crearCena(
         sesion.user.id,
         formulario.titulo,
         formulario.fecha,
-        formulario.ubicacion.trim() === '' ? null : formulario.ubicacion.trim()
+        formulario.ubicacion.trim() === '' ? null : formulario.ubicacion.trim(),
+        formulario.icono
       )
 
       notificar('exito')
@@ -86,6 +95,30 @@ export default function crear() {
           onChangeText={(valor) => handlechange('ubicacion', valor)}
         />
 
+        <Text style={styles.etiquetaIcono}>{t("crearCena.etiquetaIcono")}</Text>
+
+        <View style={[styles.previsualizacion, { borderColor: theme.colors.outline }]}>
+          <MaterialCommunityIcons name={(formulario.icono ?? ICONO_POR_DEFECTO) as NombreIcono} size={48} color={theme.colors.primary} />
+        </View>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.selectorIconos}>
+          {ICONOS.map((nombre) => (
+            <Pressable
+              key={nombre}
+              onPress={() => handlechange('icono', nombre)}
+              style={({ pressed }) => [
+                styles.chip,
+                {
+                  borderColor: theme.colors.outline,
+                  backgroundColor: formulario.icono === nombre ? theme.colors.primaryContainer : theme.colors.surface,
+                },
+              ]}
+            >
+              <MaterialCommunityIcons name={nombre as NombreIcono} size={28} color={theme.colors.primary} />
+            </Pressable>
+          ))}
+        </ScrollView>
+
         <Button
           mode="contained"
           onPress={mandarformulario}
@@ -123,6 +156,28 @@ const styles = StyleSheet.create({
   campo: {
     width: '100%',
     borderRadius: 28,
+  },
+  etiquetaIcono: {
+    alignSelf: 'flex-start',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  previsualizacion: {
+    borderWidth: 2,
+    borderRadius: 16,
+    padding: 12,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  selectorIconos: {
+    width: '100%',
+  },
+  chip: {
+    borderWidth: 2,
+    borderRadius: 12,
+    padding: 8,
+    marginRight: 8,
   },
   boton: {
     width: '100%',

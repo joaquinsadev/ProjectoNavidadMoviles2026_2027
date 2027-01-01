@@ -47,7 +47,8 @@
     "etiquetaFecha": "Fecha y hora",
     "placeholderFecha": "2026-12-24 19:00",
     "etiquetaUbicacion": "Ubicación (GPS)",
-    "placeholderUbicacion": "(x,y) opcional"
+    "placeholderUbicacion": "(x,y) opcional",
+    "etiquetaIcono": "Icono"
   },
   "detalleCena": {
     "etiquetaFecha": "Fecha y hora",

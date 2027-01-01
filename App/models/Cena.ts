@@ -4,5 +4,6 @@ export interface Cena {
   host_id: string
   fecha: string
   ubicacion: string | null
+  icono: string | null
   created_at: string
 }

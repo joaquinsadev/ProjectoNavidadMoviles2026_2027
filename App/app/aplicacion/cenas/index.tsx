@@ -11,6 +11,9 @@ import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
 import { impacto } from '@/libs/haptica'
 
+const ICONO_POR_DEFECTO = 'party-popper';
+type NombreIcono = keyof typeof MaterialCommunityIcons.glyphMap;
+
 export default function Index() {
   const router = useRouter()
   const theme = useTheme()
@@ -77,6 +80,9 @@ export default function Index() {
             description={formatearFecha(item.fecha)}
             style={[styles.item, { backgroundColor: item.host_id === sesion?.user?.id ? theme.colors.surfaceVariant : azulInvitado }]}
             onPress={() => router.push(`/aplicacion/cenas/detalle?cena=${encodeURIComponent(JSON.stringify(item))}` as Href)}
+            left={() => (
+              <MaterialCommunityIcons name={(item.icono ?? ICONO_POR_DEFECTO) as NombreIcono} size={24} color={theme.colors.primary} />
+            )}
             right={() => (
               <Pressable
                 onPress={() => eliminarCenaDe(item)}
