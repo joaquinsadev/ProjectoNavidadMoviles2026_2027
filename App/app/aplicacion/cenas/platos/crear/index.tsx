@@ -1,11 +1,13 @@
-import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
+import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, Image } from 'react-native'
 import { Text, TextInput, Button, useTheme } from 'react-native-paper'
 import { useRouter, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { crearPlato } from '@/service/PlatosService'
+import { subirImagenPlato } from '@/service/ImagenesPlatosService'
 import { TipoPlato } from '@/models/Plato'
 import { useTranslation } from 'react-i18next'
 import { seleccion, notificar } from '@/libs/haptica'
+import * as ImagePicker from 'expo-image-picker';
 
 type FormularioPlato = {
   nombre: string
@@ -24,6 +26,7 @@ export default function crear() {
     tipo: 'entrante',
     cantidad: '',
   })
+  const [imagegaleria, setimagegaleria] = useState<string | null>(null);
 
   function handlechange(campo: 'nombre' | 'cantidad', valor: string) {
     setFormulario((anterior) => ({ ...anterior, [campo]: valor }))
@@ -40,18 +43,34 @@ export default function crear() {
     }
 
     try {
-      await crearPlato(
+      const plato = await crearPlato(
         cenaId,
         formulario.nombre.trim(),
         formulario.tipo,
         formulario.cantidad.trim() === '' ? 1 : Number(formulario.cantidad.trim())
       )
 
+      if (imagegaleria !== null) {
+        await subirImagenPlato(cenaId, plato.id, imagegaleria)
+      }
+
       notificar('exito')
       router.back()
     } catch (error) {
       console.log(`error al crear el plato: ${error}`)
       notificar('error')
+    }
+  }
+  async function escogerImagen() {
+    const resultado = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 0.8,
+      });
+
+    if (!resultado.canceled && resultado.assets[0]) {
+      setimagegaleria(resultado.assets[0].uri);
     }
   }
 
@@ -107,6 +126,13 @@ export default function crear() {
           value={formulario.cantidad}
           onChangeText={(valor) => handlechange('cantidad', valor)}
         />
+
+        <View>
+          <Button onPress={escogerImagen}>Abrir galeria</Button>
+          {imagegaleria && (
+            <Image source={{ uri: imagegaleria }} style={styles.preview} />
+          )}
+        </View>
 
         <Button
           mode="contained"
@@ -167,4 +193,5 @@ const styles = StyleSheet.create({
   botonContenido: {
     paddingVertical: 12,
   },
+    preview: { width: 280, height: 210, borderRadius: 12 },
 })

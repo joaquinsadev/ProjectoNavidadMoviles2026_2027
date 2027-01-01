@@ -1,10 +1,11 @@
-import { View, StyleSheet, FlatList, RefreshControl } from 'react-native'
-import { Text, List, FAB, useTheme } from 'react-native-paper'
+import { View, StyleSheet, FlatList, RefreshControl, Image, Pressable } from 'react-native'
+import { Text, FAB, useTheme } from 'react-native-paper'
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router'
 import type { Href } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { Plato } from '@/models/Plato'
 import { listarPlatos } from '@/service/PlatosService'
+import { cargarImagenesDeCena } from '@/service/ImagenesPlatosService'
 import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
 import { impacto } from '@/libs/haptica'
@@ -18,6 +19,7 @@ export default function platos() {
   const cenaId = typeof params.cenaId === 'string' ? params.cenaId : undefined
   const hostId = typeof params.hostId === 'string' ? params.hostId : undefined
   const [platos, setPlatos] = useState<Plato[]>([])
+  const [imagenes, setImagenes] = useState<Record<string, string>>({})
   const [refresco,setRefresco] = useState(false)
 
   async function cargarPlatos() {
@@ -28,6 +30,8 @@ export default function platos() {
     try {
       const datos = await listarPlatos(cenaId)
       setPlatos(datos)
+      const fotos = await cargarImagenesDeCena(cenaId)
+      setImagenes(fotos)
     } catch (error) {
       console.log(`error al listar los platos: ${error}`)
     }
@@ -64,14 +68,22 @@ export default function platos() {
           <Text style={styles.vacio}>{t("platos.vacio")}</Text>
         }
         renderItem={({ item }) => (
-          <List.Item
-            title={item.nombre}
-            description={t("platos.descripcion", { tipo: t(`platos.crear.${cambiartipo(item.tipo)}`), cantidad: item.cantidad })}
+          <Pressable
             style={[styles.item, { backgroundColor: theme.colors.surfaceVariant }]}
             onPress={() => {
               router.push(`/aplicacion/cenas/platos/detalle?plato=${encodeURIComponent(JSON.stringify(item))}&cenaId=${encodeURIComponent(cenaId ?? '')}&hostId=${encodeURIComponent(hostId ?? '')}` as Href)
             }}
-          />
+          >
+            <Image
+              source={imagenes[item.id] ? { uri: imagenes[item.id] } : require('../../../../assets/images/pordefecto.jpg')}
+              style={styles.foto}
+              resizeMode="cover"
+            />
+            <Text style={styles.nombre}>{item.nombre}</Text>
+            <Text style={styles.descripcion}>
+              {t("platos.descripcion", { tipo: t(`platos.crear.${cambiartipo(item.tipo)}`), cantidad: item.cantidad })}
+            </Text>
+          </Pressable>
         )}
         refreshControl={<RefreshControl 
         refreshing={refresco}
@@ -114,6 +126,24 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     marginVertical: 6,
     borderRadius: 16,
+  },
+  foto: {
+    width: '100%',
+    height: 160,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  },
+  nombre: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    paddingHorizontal: 12,
+    paddingTop: 10,
+  },
+  descripcion: {
+    fontSize: 14,
+    paddingHorizontal: 12,
+    paddingBottom: 12,
+    lineHeight: 20,
   },
   botonPlus: {
     position: 'absolute',
