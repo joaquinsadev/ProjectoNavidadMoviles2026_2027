@@ -1,4 +1,4 @@
-import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, Pressable } from 'react-native'
+import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, Pressable, Image } from 'react-native'
 import { Text, TextInput, Button, useTheme } from 'react-native-paper'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
@@ -8,6 +8,7 @@ import { crearCena } from '@/service/CenasService'
 import { useAuth } from '@/providers/AuthProvider'
 import { useTranslation } from 'react-i18next'
 import { notificar } from '@/libs/haptica'
+import * as ImagePicker from 'expo-image-picker';
 
 const ICONOS = ['party-popper','gift','gift-open','cake','cookie','star','heart','snowflake','tree','calendar','fire','fireplace'];
 const ICONO_POR_DEFECTO = 'party-popper';
@@ -31,6 +32,7 @@ export default function crear() {
     ubicacion: '',
     icono: "gift",
   })
+  const [imagegaleria, setimagegaleria] = useState<string | null>(null);
 
   function handlechange(campo: keyof FormularioCena, valor: string) {
     setFormulario((anterior) => ({ ...anterior, [campo]: valor }))
@@ -56,6 +58,19 @@ export default function crear() {
     } catch (error) {
       console.log(`error al crear la cena: ${error}`)
       notificar('error')
+    }
+  }
+
+  async function escogerImagen() {
+    const resultado = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 0.8,
+      });
+
+    if (!resultado.canceled && resultado.assets[0]) {
+      setimagegaleria(resultado.assets[0].uri);
     }
   }
 
@@ -118,6 +133,13 @@ export default function crear() {
             </Pressable>
           ))}
         </ScrollView>
+
+        <View>
+          <Button onPress={escogerImagen}>Abrir galeria</Button>
+          {imagegaleria && (
+            <Image source={{ uri: imagegaleria }} style={styles.preview} />
+          )}
+        </View>
 
         <Button
           mode="contained"
@@ -186,4 +208,5 @@ const styles = StyleSheet.create({
   botonContenido: {
     paddingVertical: 12,
   },
+  preview: { width: 280, height: 210, borderRadius: 12 },
 })
